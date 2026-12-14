@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="zh-CN" data-tone="gentle">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f2ec" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' https://*.amap.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.amap.com https://*.autonavi.com; connect-src 'self' https://api.open-meteo.com https://*.amap.com https://*.autonavi.com; worker-src 'self' blob:; font-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta
+      name="description"
+      content="以唯一主线行程串联杭州地图、预算、非遗、穿搭与旅行记忆的智慧文旅看板。"
+    />
+    <title>栖杭 · 杭州智慧文旅看板</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="i-route" viewBox="0 0 24 24">
+        <circle cx="5" cy="18" r="2" />
+        <circle cx="19" cy="6" r="2" />
+        <path d="M7 18h3a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h8" />
+      </symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m15.5 8.5-2 5-5 2 2-5z" />
+      </symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24">
+        <path
+          d="M4 6.5h14a2 2 0 0 1 2 2v10H4a2 2 0 0 1-2-2v-12a2 2 0 0 1 2-2h12"
+        />
+        <path d="M15 11h7v5h-7a2.5 2.5 0 0 1 0-5Z" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"
+        />
+      </symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24">
+        <path d="m14 5 5 5M4 20l3.5-.7L20 6.8 17.2 4 4.7 16.5z" />
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24">
+        <path d="m9 5 7 7-7 7" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24">
+        <path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5" />
+      </symbol>
+      <symbol id="i-bike" viewBox="0 0 24 24">
+        <circle cx="6" cy="17" r="4" />
+        <circle cx="18" cy="17" r="4" />
+        <path d="m6 17 4-8 4 8m-7-5h8l3 5M8 6h4" />
+      </symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24">
+        <path d="M3 7h4l2-3h6l2 3h4v13H3z" />
+        <circle cx="12" cy="13" r="4" />
+      </symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24">
+        <path d="M20 4C10 3 4 8 5 15c6 3 14-1 15-11ZM4 21c3-6 7-9 12-12" />
+      </symbol>
+      <symbol id="i-music" viewBox="0 0 24 24">
+        <path d="M9 18V5l11-2v13M9 9l11-2" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="17" cy="16" r="3" />
+      </symbol>
+      <symbol id="i-shirt" viewBox="0 0 24 24">
+        <path d="m8 4-6 4 3 5 3-2v10h8V11l3 2 3-5-6-4c-1 3-7 3-8 0Z" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 20h16" />
+      </symbol>
+      <symbol id="i-share" viewBox="0 0 24 24">
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <path d="m8.5 10.5 7-4m-7 7 7 4" />
+      </symbol>
+      <symbol id="i-grip" viewBox="0 0 24 24">
+        <circle cx="8" cy="6" r="1" />
+        <circle cx="16" cy="6" r="1" />
+        <circle cx="8" cy="12" r="1" />
+        <circle cx="16" cy="12" r="1" />
+        <circle cx="8" cy="18" r="1" />
+        <circle cx="16" cy="18" r="1" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v6m0-10v1" />
+      </symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24">
+        <path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5zM10 20h4" />
+      </symbol>
+      <symbol id="i-history" viewBox="0 0 24 24">
+        <path d="M4 5v5h5M4.5 9a8 8 0 1 1 1 8M12 7v5l3 2" />
+      </symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24">
+        <path
+          d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2zM19 2v4m-2-2h4"
+        />
+      </symbol>
+      <symbol id="i-print" viewBox="0 0 24 24">
+        <path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z" />
+        <path d="M16 11h1" />
+      </symbol>
+    </svg>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="栖杭首页">
+        <span class="brand-mark">栖</span>
+        <span><strong>栖杭</strong><small>HANGZHOU JOURNEY</small></span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-link active" data-scroll="itinerary">
+          主线行程
+        </button>
+        <button class="nav-link" data-scroll="budget">费用看板</button>
+        <button class="nav-link" data-scroll="memories">旅行记忆</button>
+      </nav>
+      <div class="header-actions">
+        <button
+          class="icon-button"
+          id="reminders-open"
+          aria-label="查看智能提醒"
+        >
+          <svg><use href="#i-bell" /></svg
+          ><span class="notification-badge" id="reminder-count">0</span>
+        </button>
+        <button class="agent-open-button" id="agent-open">
+          <svg><use href="#i-sparkle" /></svg><span>问智能体</span>
+        </button>
+        <button
+          class="tone-switch"
+          id="tone-switch"
+          aria-label="切换为理性干练模式"
+        >
+          <span class="tone-dot"></span><span id="tone-label">温柔治愈</span>
+        </button>
+        <button class="icon-button" id="edit-profile" aria-label="修改出行调研">
+          <svg><use href="#i-edit" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero section-shell">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> 为每一种旅人，留出恰好的杭州</p>
+          <h1 id="hero-title">把杭州，走成一条<br /><em>从容的线。</em></h1>
+          <p class="hero-description" id="hero-description">
+            不追赶每一处风景。让湖光、人文与日常，在一条连贯的主线上，慢慢发生。
+          </p>
+          <div class="hero-actions">
+            <button class="button primary" data-scroll="itinerary">
+              进入我的主线 <svg><use href="#i-chevron" /></svg>
+            </button>
+            <button class="button text-button" id="hero-edit">重新定制</button>
+          </div>
+        </div>
+        <aside class="weather-peek" aria-label="天气与出行摘要">
+          <div class="weather-top">
+            <span id="season-badge">SPRING · 杭州</span
+            ><svg><use href="#i-sun" /></svg>
+          </div>
+          <div class="weather-temperature" id="weather-temperature">—°</div>
+          <p id="weather-summary">完成调研后获取近日天气</p>
+          <div class="weather-meta">
+            <span id="profile-origin">上海出发</span
+            ><span id="profile-date">3 日主线</span>
+          </div>
+          <div class="hero-seal" aria-hidden="true">杭<small>州</small></div>
+        </aside>
+      </section>
+
+      <section class="stats-strip section-shell" aria-label="主线概览">
+        <div>
+          <span class="stat-value" id="stat-days">03</span
+          ><span class="stat-label">连贯日程</span>
+        </div>
+        <div>
+          <span class="stat-value" id="stat-nodes">10</span
+          ><span class="stat-label">主线节点</span>
+        </div>
+        <div>
+          <span class="stat-value" id="stat-distance">—</span
+          ><span class="stat-label">主线公里</span>
+        </div>
+        <div>
+          <span class="stat-value" id="stat-budget">—</span
+          ><span class="stat-label">预计总预算</span>
+        </div>
+        <p class="route-promise">
+          <svg><use href="#i-route" /></svg
+          ><span id="route-promise">地理聚类 · 时序连贯 · 全程联动</span>
+        </p>
+      </section>
+
+      <section
+        class="evaluation-card section-shell"
+        id="evaluation"
+        aria-label="行程智能评估"
+      >
+        <div class="evaluation-score">
+          <span>综合评分</span><strong id="evaluation-score">—</strong
+          ><small>/ 100</small>
+        </div>
+        <div class="evaluation-content">
+          <div class="evaluation-title">
+            <span>智能体行程评估</span><small>随每次局部调整实时重算</small>
+          </div>
+          <div class="evaluation-dimensions" id="evaluation-dimensions"></div>
+          <p id="evaluation-conclusion"></p>
+        </div>
+      </section>
+
+      <section class="planner section-shell" id="itinerary">
+        <div class="section-heading">
+          <div>
+            <p class="section-index">01 / YOUR JOURNEY</p>
+            <h2 id="itinerary-heading">一条主线，慢慢深入杭州</h2>
+          </div>
+          <div class="journey-actions">
+            <button class="soft-action" id="versions-open">
+              <svg><use href="#i-history" /></svg>版本快照
+              <span id="version-count">1</span>
+            </button>
+            <button class="soft-action" id="export-pdf">
+              <svg><use href="#i-print" /></svg>导出 PDF
+            </button>
+            <div class="heading-note">
+              <span class="live-dot"></span
+              ><span id="sync-status">全链路已同步</span>
+            </div>
+          </div>
+        </div>
+        <div
+          class="day-tabs"
+          id="day-tabs"
+          role="tablist"
+          aria-label="选择行程日期"
+        ></div>
+        <div class="planner-grid">
+          <div class="timeline-panel">
+            <div class="day-intro" id="day-intro"></div>
+            <div class="timeline" id="timeline"></div>
+            <div class="timeline-hint">
+              <svg><use href="#i-grip" /></svg
+              ><span
+                >拖拽卡片调整当天顺序，或在地图上拖动节点；配套推荐、预算与轨迹将自动更新。</span
+              >
+            </div>
+          </div>
+          <aside class="map-panel" aria-label="主线地图">
+            <div class="map-header">
+              <div>
+                <span class="map-kicker">ROUTE MAP</span
+                ><strong id="map-title">全程连续轨迹</strong>
+              </div>
+              <span class="map-mode" id="map-mode">示意地图</span>
+            </div>
+            <div class="map-toolbar">
+              <button id="heat-toggle" aria-pressed="false">
+                <svg><use href="#i-layers" /></svg>客流
+              </button>
+              <button id="greenway-toggle" aria-pressed="true">
+                <svg><use href="#i-bike" /></svg>绿道
+              </button>
+              <button id="offpeak-button">生成错峰主线</button>
+            </div>
+            <div class="map-canvas" id="map-canvas">
+              <div id="amap-container" hidden></div>
+              <svg
+                id="fallback-map"
+                viewBox="0 0 760 620"
+                role="img"
+                aria-label="可拖拽的杭州主线示意地图"
+              >
+                <defs>
+                  <filter id="soft-shadow">
+                    <feDropShadow
+                      dx="0"
+                      dy="4"
+                      stdDeviation="5"
+                      flood-opacity=".12"
+                    />
+                  </filter>
+                  <radialGradient id="heat-gradient">
+                    <stop offset="0" stop-color="#d58a72" stop-opacity=".45" />
+                    <stop offset="1" stop-color="#d58a72" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <path
+                  class="map-water"
+                  d="M107 106C75 176 99 234 84 292c-20 78-8 174 60 225 48 36 134 15 180-39 34-40 33-98 64-140 31-43 38-103 7-144-41-55-98-35-142-68-50-37-116-47-146-20Z"
+                />
+                <path
+                  class="map-water-line"
+                  d="M111 150c61 28 131-16 207 28M93 251c72 33 168-7 259 33M90 376c76-20 157 29 241-5M133 482c57-33 102-11 147-33"
+                />
+                <path
+                  class="map-river"
+                  d="M607-20c-53 99-32 181-74 255-30 52-21 140 24 205 34 50 44 117 30 200"
+                />
+                <g class="map-roads">
+                  <path d="M25 555 702 95" />
+                  <path d="M23 191 710 468" />
+                  <path d="M421 15 391 605" />
+                  <path d="M189 15 536 605" />
+                </g>
+                <text class="map-label" x="155" y="310">西 湖</text>
+                <text
+                  class="map-label"
+                  x="570"
+                  y="260"
+                  transform="rotate(76 570 260)"
+                >
+                  京杭大运河
+                </text>
+                <text class="map-label small" x="630" y="485">钱塘江 →</text>
+                <g id="heat-layer" hidden></g>
+                <g id="greenway-layer"></g>
+                <g id="route-layer"></g>
+                <g id="marker-layer"></g>
+              </svg>
+              <div
+                class="greenway-services"
+                id="greenway-services"
+                aria-label="骑行绿道服务点"
+              ></div>
+              <div class="map-legend">
+                <span><i class="legend-line"></i>唯一主线</span
+                ><span><i class="legend-dot"></i>可拖拽节点</span>
+              </div>
+            </div>
+            <div class="crowd-notice" id="crowd-notice"></div>
+            <div class="map-footer">
+              <span id="map-route-summary">拖动节点开始微调</span
+              ><button class="text-button" id="reset-view">复位视图</button>
+            </div>
+          </aside>
+        </div>
+        <div class="alternatives-wrap">
+          <button
+            class="alternatives-toggle"
+            id="alternatives-toggle"
+            aria-expanded="false"
+          >
+            <span
+              ><svg><use href="#i-layers" /></svg>弹性备选项目</span
+            ><small>独立存放，不进入主流程</small
+            ><svg class="chevron"><use href="#i-chevron" /></svg>
+          </button>
+          <div
+            class="alternatives-content"
+            id="alternatives-content"
+            hidden
+          ></div>
+        </div>
+      </section>
+
+      <section class="budget-section section-shell" id="budget">
+        <div class="section-heading">
+          <div>
+            <p class="section-index">02 / TRAVEL LEDGER</p>
+            <h2>每一笔，都有清晰去向</h2>
+          </div>
+          <div class="budget-controls">
+            <select id="budget-tier" aria-label="预算档位">
+              <option value="low">低挡 · 轻盈</option>
+              <option value="medium">中挡 · 舒适</option>
+              <option value="high">高挡 · 臻享</option></select
+            ><label class="budget-cap"
+              >¥
+              <input
+                id="budget-cap"
+                type="number"
+                min="100"
+                step="100"
+                aria-label="预算上限"
+            /></label>
+          </div>
+        </div>
+        <div class="sub-tabs" role="tablist" aria-label="费用看板切换">
+          <button class="active" data-budget-view="planning" role="tab">
+            出行前 · 预算规划</button
+          ><button data-budget-view="ledger" role="tab">
+            出行中 · 记账分摊
+          </button>
+        </div>
+        <div id="planning-view" class="budget-view">
+          <div class="budget-grid">
+            <article class="budget-chart-card">
+              <div
+                class="donut"
+                id="budget-donut"
+                role="img"
+                aria-label="预算分配饼图"
+              >
+                <div>
+                  <small>预计总支出</small><strong id="donut-total">¥0</strong
+                  ><span id="donut-remaining">剩余 ¥0</span>
+                </div>
+              </div>
+              <div class="budget-legend" id="budget-legend"></div>
+            </article>
+            <article class="budget-detail-card">
+              <div class="budget-detail-top">
+                <div>
+                  <small>当前主线预算</small
+                  ><strong id="budget-cap-text">¥0</strong>
+                </div>
+                <span class="budget-status" id="budget-status">预算充足</span>
+              </div>
+              <div class="budget-progress">
+                <span id="budget-progress-bar"></span>
+              </div>
+              <p class="budget-explain" id="budget-explain"></p>
+              <div class="category-bars" id="category-bars"></div>
+            </article>
+          </div>
+          <div class="budget-notice" id="budget-notice">
+            <svg><use href="#i-info" /></svg
+            ><span
+              >预算基准采用青旅、本地小吃与骑行标准；门票、非遗、游船及低空项目均随主线自动计入。</span
+            >
+          </div>
+        </div>
+        <div id="ledger-view" class="budget-view" hidden>
+          <div class="ledger-toolbar">
+            <div>
+              <strong id="ledger-total">已支出 ¥0</strong
+              ><span id="ledger-average">人均 ¥0</span>
+            </div>
+            <button class="button primary small" id="add-expense">
+              <svg><use href="#i-plus" /></svg>记一笔
+            </button>
+          </div>
+          <div class="ledger-grid">
+            <div class="expense-list" id="expense-list"></div>
+            <div class="settlement-card" id="settlement-card"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="agency-section section-shell" id="agency-section" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="section-index">MATCHED SERVICE</p>
+            <h2>匹配的旅行社咨询方向</h2>
+          </div>
+        </div>
+        <div class="agency-grid" id="agency-grid"></div>
+        <p class="fine-print">
+          以上为意向匹配，非实时团期或报价。签约前请核验旅行社资质、合同、纯玩约定与退改条款。
+        </p>
+      </section>
+
+      <section class="memory-section section-shell" id="memories">
+        <div class="memory-card">
+          <div>
+            <p class="section-index">03 / KEEPSAKE</p>
+            <h2 id="memory-title">把这条路线，留成一张杭州来信</h2>
+            <p id="memory-description">
+              行程结束后，将走过的节点、季节与旅途数字收进一张专属电子明信片。
+            </p>
+          </div>
+          <button class="button light" id="create-postcard">
+            生成旅行明信片 <svg><use href="#i-chevron" /></svg>
+          </button>
+          <span class="memory-stamp" aria-hidden="true"
+            >忆<br />江<br />南</span
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer section-shell">
+      <span>栖杭 · 让路线先理解旅人</span
+      ><span>价格为规划参考，开放、预约与交通信息以官方当日公告为准。</span>
+    </footer>
+
+    <dialog
+      class="survey-dialog"
+      id="survey-dialog"
+      aria-labelledby="survey-title"
+    >
+      <form id="survey-form">
+        <div class="survey-header">
+          <div class="survey-brand">
+            <span class="brand-mark">栖</span><span>初次见面，想先了解你</span>
+          </div>
+          <button
+            type="button"
+            class="icon-button"
+            id="close-survey"
+            aria-label="关闭调研"
+            hidden
+          >
+            <svg><use href="#i-close" /></svg>
+          </button>
+        </div>
+        <div class="survey-progress">
+          <span id="survey-progress-bar"></span>
+        </div>
+        <div class="survey-step" data-step="0">
+          <p class="section-index">01 · 旅行底色</p>
+          <h2 id="survey-title">这一次，想怎样抵达杭州？</h2>
+          <p class="survey-lead">
+            你的选择会成为全局语言，也会成为路线生成的依据。
+          </p>
+          <div class="form-grid two">
+            <label class="field"
+              ><span>从哪里出发</span
+              ><select
+                name="origin"
+                id="survey-origin"
+                required
+              ></select></label
+            ><label class="field"
+              ><span>计划出发日期</span
+              ><input name="startDate" id="survey-date" type="date" required
+            /></label>
+          </div>
+          <fieldset>
+            <legend>全局交互调性</legend>
+            <div class="option-grid two tone-options">
+              <label class="option-card"
+                ><input type="radio" name="tone" value="gentle" checked /><span
+                  class="option-icon gentle-icon"
+                  >柔</span
+                ><strong>温柔治愈</strong
+                ><small>低饱和柔色 · 舒缓动效 · 体贴文案</small></label
+              ><label class="option-card"
+                ><input type="radio" name="tone" value="rational" /><span
+                  class="option-icon rational-icon"
+                  >理</span
+                ><strong>理性干练</strong
+                ><small>高对比排版 · 利落反馈 · 数据优先</small></label
+              >
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>你的出行性格</legend>
+            <div class="option-grid four compact">
+              <label class="option-card"
+                ><input
+                  type="radio"
+                  name="personality"
+                  value="solo"
+                  checked
+                /><strong>独处安静独行</strong></label
+              ><label class="option-card"
+                ><input type="radio" name="personality" value="shy" /><strong
+                  >轻度社恐慢游</strong
+                ></label
+              ><label class="option-card"
+                ><input type="radio" name="personality" value="social" /><strong
+                  >喜欢结伴拼团</strong
+                ></label
+              ><label class="option-card"
+                ><input type="radio" name="personality" value="guided" /><strong
+                  >省心跟团出行</strong
+                ></label
+              >
+            </div>
+          </fieldset>
+        </div>
+        <div class="survey-step" data-step="1" hidden>
+          <p class="section-index">02 · 同行与偏爱</p>
+          <h2>把期待，放进同一条路线</h2>
+          <p class="survey-lead">
+            只生成一套连贯主线，不用零散清单增加选择负担。
+          </p>
+          <fieldset>
+            <legend>旅行核心诉求</legend>
+            <div class="option-grid five compact">
+              <label class="option-card"
+                ><input
+                  type="radio"
+                  name="interest"
+                  value="photography"
+                  checked
+                /><strong>高级出片</strong></label
+              ><label class="option-card"
+                ><input type="radio" name="interest" value="leisure" /><strong
+                  >休闲度假</strong
+                ></label
+              ><label class="option-card"
+                ><input type="radio" name="interest" value="culture" /><strong
+                  >历史人文</strong
+                ></label
+              ><label class="option-card"
+                ><input type="radio" name="interest" value="folk" /><strong
+                  >民俗体验</strong
+                ></label
+              ><label class="option-card"
+                ><input type="radio" name="interest" value="healing" /><strong
+                  >散心治愈</strong
+                ></label
+              >
+            </div>
+          </fieldset>
+          <div class="form-grid two">
+            <label class="field"
+              ><span>同行方式</span
+              ><select name="party" id="survey-party">
+                <option value="single">单人独行</option>
+                <option value="friends">好友结伴出行</option>
+              </select></label
+            ><label class="field" id="companion-field" hidden
+              ><span>出行总人数</span
+              ><input name="partySize" type="number" min="2" max="6" value="2"
+            /></label>
+          </div>
+          <div class="form-grid two">
+            <label class="field"
+              ><span>计划游玩天数</span
+              ><select name="days" id="survey-days">
+                <option value="1">1 日</option>
+                <option value="2">2 日</option>
+                <option value="3" selected>3 日</option>
+                <option value="4">4 日</option>
+                <option value="5">5 日</option>
+              </select></label
+            ><label class="field"
+              ><span>出行季节</span
+              ><select name="season">
+                <option value="spring">春 · 苏堤春晓</option>
+                <option value="summer">夏 · 曲院荷风</option>
+                <option value="autumn">秋 · 满陇桂雨</option>
+                <option value="winter">冬 · 断桥残雪</option>
+              </select></label
+            >
+          </div>
+          <div class="season-note">
+            <svg><use href="#i-leaf" /></svg
+            ><span>季节限定点位会自动嵌入主线，并附带观赏窗口与错峰提示。</span>
+          </div>
+        </div>
+        <div class="survey-step" data-step="2" hidden>
+          <p class="section-index">03 · 节奏与预算</p>
+          <h2>最后一步，确定旅行边界</h2>
+          <p class="survey-lead">
+            超出预算的增值项目只进入备选栏，不会混入主行程。
+          </p>
+          <fieldset>
+            <legend>出行意向</legend>
+            <div class="option-grid two">
+              <label class="option-card"
+                ><input
+                  type="radio"
+                  name="intent"
+                  value="free"
+                  checked
+                /><strong>自由行</strong
+                ><small>自主节奏，主线提供完整承接</small></label
+              ><label class="option-card"
+                ><input type="radio" name="intent" value="group" /><strong
+                  >需要旅行社跟团</strong
+                ><small>输出匹配方向，并保留节点自由时间</small></label
+              >
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>预算档位</legend>
+            <div class="option-grid three budget-options">
+              <label class="option-card"
+                ><input type="radio" name="budgetTier" value="low" /><strong
+                  >低挡 · 轻盈</strong
+                ><small data-budget-preview="low">自动核算中</small></label
+              ><label class="option-card"
+                ><input
+                  type="radio"
+                  name="budgetTier"
+                  value="medium"
+                  checked
+                /><strong>中挡 · 舒适</strong
+                ><small data-budget-preview="medium">自动核算中</small></label
+              ><label class="option-card"
+                ><input type="radio" name="budgetTier" value="high" /><strong
+                  >高挡 · 臻享</strong
+                ><small data-budget-preview="high">自动核算中</small></label
+              >
+            </div>
+          </fieldset>
+          <div class="budget-baseline" id="budget-baseline"></div>
+          <label class="consent-note"
+            ><input
+              type="checkbox"
+              required
+              checked
+            />我已理解：价格、客流与营业信息为规划参考，实时信息以官方公告为准。</label
+          >
+        </div>
+        <div class="survey-footer">
+          <button
+            type="button"
+            class="button text-button"
+            id="survey-prev"
+            hidden
+          >
+            上一步</button
+          ><span id="survey-step-count">1 / 3</span
+          ><button type="button" class="button primary" id="survey-next">
+            继续 <svg><use href="#i-chevron" /></svg></button
+          ><button
+            type="submit"
+            class="button primary"
+            id="survey-submit"
+            hidden
+          >
+            生成唯一主线 <svg><use href="#i-route" /></svg>
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog
+      class="node-dialog"
+      id="node-dialog"
+      aria-labelledby="node-dialog-title"
+    >
+      <div id="node-detail"></div>
+      <button
+        class="dialog-close icon-button"
+        data-close="node-dialog"
+        aria-label="关闭"
+      >
+        <svg><use href="#i-close" /></svg>
+      </button>
+    </dialog>
+
+    <dialog
+      class="expense-dialog"
+      id="expense-dialog"
+      aria-labelledby="expense-title"
+    >
+      <form id="expense-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="section-index">TRAVEL LEDGER</p>
+            <h2 id="expense-title">记录一笔旅途消费</h2>
+          </div>
+          <button
+            type="button"
+            class="icon-button"
+            data-close="expense-dialog"
+            aria-label="关闭"
+          >
+            <svg><use href="#i-close" /></svg>
+          </button>
+        </div>
+        <div class="form-grid two">
+          <label class="field"
+            ><span>金额（元）</span
+            ><input
+              name="amount"
+              type="number"
+              min="0.01"
+              step="0.01"
+              required
+              placeholder="0.00" /></label
+          ><label class="field"
+            ><span>付款人</span
+            ><select name="payer" id="expense-payer"></select
+          ></label>
+        </div>
+        <div class="form-grid two">
+          <label class="field"
+            ><span>消费类型</span
+            ><select name="category">
+              <option value="food">餐饮</option>
+              <option value="lodging">住宿</option>
+              <option value="transport">交通</option>
+              <option value="tickets">游玩门票</option>
+              <option value="creative">文创消费</option>
+              <option value="lowAltitude">低空文旅</option>
+            </select></label
+          ><label class="field"
+            ><span>所属日程</span
+            ><select name="day" id="expense-day"></select
+          ></label>
+        </div>
+        <label class="field"
+          ><span>消费备注</span
+          ><input
+            name="note"
+            maxlength="40"
+            required
+            placeholder="例如：龙井村午餐"
+        /></label>
+        <p class="fine-print" id="split-hint"></p>
+        <button class="button primary full" type="submit">
+          保存并更新分摊
+        </button>
+      </form>
+    </dialog>
+
+    <dialog
+      class="postcard-dialog"
+      id="postcard-dialog"
+      aria-labelledby="postcard-title"
+    >
+      <div class="dialog-heading">
+        <div>
+          <p class="section-index">A LETTER FROM HANGZHOU</p>
+          <h2 id="postcard-title">你的杭州来信</h2>
+        </div>
+        <button
+          class="icon-button"
+          data-close="postcard-dialog"
+          aria-label="关闭"
+        >
+          <svg><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div class="postcard" id="postcard">
+        <div class="postcard-watermark">杭</div>
+        <p id="postcard-season">春日 · 杭州</p>
+        <h3 id="postcard-headline">山水有相逢，<br />此程正从容。</h3>
+        <div class="postcard-route" id="postcard-route"></div>
+        <div class="postcard-stats" id="postcard-stats"></div>
+        <div class="postcard-footer">
+          <span>栖杭 · 旅行纪念</span><span id="postcard-date"></span>
+        </div>
+      </div>
+      <div class="postcard-actions">
+        <button class="button primary" id="download-postcard">
+          <svg><use href="#i-download" /></svg>保存图片</button
+        ><button class="button secondary" id="share-postcard">
+          <svg><use href="#i-share" /></svg>分享
+        </button>
+      </div>
+    </dialog>
+
+    <dialog
+      class="version-dialog"
+      id="version-dialog"
+      aria-labelledby="version-title"
+    >
+      <div class="dialog-heading">
+        <div>
+          <p class="section-index">ROUTE VERSIONS</p>
+          <h2 id="version-title">行程版本快照</h2>
+        </div>
+        <button
+          class="icon-button"
+          data-close="version-dialog"
+          aria-label="关闭"
+        >
+          <svg><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <p class="dialog-lead">
+        每次路线调整自动保存。回看或切换历史版本，不会重复生成快照。
+      </p>
+      <div class="version-layout">
+        <div class="version-list" id="version-list"></div>
+        <div class="version-compare" id="version-compare"></div>
+      </div>
+    </dialog>
+
+    <dialog
+      class="reminder-dialog"
+      id="reminder-dialog"
+      aria-labelledby="reminder-title"
+    >
+      <div class="dialog-heading">
+        <div>
+          <p class="section-index">SMART REMINDERS</p>
+          <h2 id="reminder-title">出行小贴士</h2>
+        </div>
+        <button
+          class="icon-button"
+          data-close="reminder-dialog"
+          aria-label="关闭"
+        >
+          <svg><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <p class="dialog-lead">
+        按当前主线时间自动排序；预约和限流信息仍需以官方公告为准。
+      </p>
+      <div class="reminder-list" id="reminder-list"></div>
+    </dialog>
+
+    <dialog
+      class="agent-dialog"
+      id="agent-dialog"
+      aria-labelledby="agent-title"
+    >
+      <div class="dialog-heading">
+        <div>
+          <p class="section-index">LOCAL JOURNEY AGENT</p>
+          <h2 id="agent-title">栖杭行程智能体</h2>
+        </div>
+        <button class="icon-button" data-close="agent-dialog" aria-label="关闭">
+          <svg><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div class="agent-messages" id="agent-messages" aria-live="polite"></div>
+      <div class="agent-quick-actions">
+        <button data-command="帮我调整一下">模糊需求示例</button>
+        <button data-command="第二天灵隐寺太累">第二天灵隐寺太累</button>
+        <button data-command="后续预算微调">后续预算微调</button>
+      </div>
+      <form class="agent-input" id="agent-form">
+        <input
+          name="command"
+          autocomplete="off"
+          required
+          placeholder="例如：第二天灵隐寺太累"
+          aria-label="向智能体描述调整需求"
+        /><button class="button primary" type="submit">发送</button>
+      </form>
+      <p class="fine-print">
+        明确指令直接修改；信息不足时只追问必要条件，不会全盘重制路线。
+      </p>
+    </dialog>
+
+    <section
+      class="print-itinerary"
+      id="print-itinerary"
+      hidden
+      aria-label="可打印行程单"
+    ></section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <canvas id="postcard-canvas" width="1200" height="1500" hidden></canvas>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

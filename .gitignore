@@ -1,0 +1,17 @@
+# 本地凭据，禁止上传
+config.local.js
+.env
+.env.*
+
+# Node 工具与依赖
+node_modules/
+npm-debug.log*
+
+# 构建与测试产物
+dist/
+coverage/
+tests/artifacts/
+
+# 系统文件
+.DS_Store
+Thumbs.db

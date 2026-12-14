@@ -1,10 +1,5 @@
-// 仅在本地开发环境填写。生产环境请通过受控代理或密钥服务下发，并配置高德域名白名单。
+// GitHub Pages 前端高德配置，已配置域名白名单。
 export const AMAP_CONFIG = {
-  key: "",
-  securityJsCode: "",
-};
-
-export const APP_CONFIG = {
-  weatherEndpoint: "https://api.open-meteo.com/v1/forecast",
-  amapEndpoint: "https://webapi.amap.com/maps",
+  key: "ae1ecfedae4f86cabff207caccb849aa",
+  securityJsCode: "ca401b83c9edfd55f661b18fc322118c",
 };
